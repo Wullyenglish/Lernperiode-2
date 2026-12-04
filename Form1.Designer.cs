@@ -39,6 +39,7 @@ namespace Schulplaner
             buttonErinnerungen = new Button();
             buttonCsvExport = new Button();
             buttonSicherung = new Button();
+            buttonSicherungLaden = new Button();
             buttonRückgängig = new Button();
             dataGridViewTermine = new DataGridView();
             spalteName = new DataGridViewTextBoxColumn();
@@ -240,8 +241,15 @@ namespace Schulplaner
             buttonSicherung.Name = "buttonSicherung";
             buttonSicherung.Size = new Size(190, 38);
             buttonSicherung.TabIndex = 34;
-            buttonSicherung.Text = "Sicherungskopie";
+            buttonSicherung.Text = "Sicherung speichern";
             buttonSicherung.Click += buttonSicherung_Click;
+            buttonSicherungLaden.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonSicherungLaden.Location = new Point(710, 14);
+            buttonSicherungLaden.Name = "buttonSicherungLaden";
+            buttonSicherungLaden.Size = new Size(180, 38);
+            buttonSicherungLaden.TabIndex = 35;
+            buttonSicherungLaden.Text = "Sicherung laden";
+            buttonSicherungLaden.Click += buttonSicherungLaden_Click;
             buttonRückgängig.Enabled = false;
             buttonRückgängig.Location = new Point(600, 401);
             buttonRückgängig.Name = "buttonRückgängig";
@@ -479,6 +487,7 @@ namespace Schulplaner
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1120, 690);
+            Controls.Add(buttonSicherungLaden);
             Controls.Add(comboBoxPrioritätsFilter);
             Controls.Add(labelPrioritätsFilter);
             Controls.Add(buttonRückgängig);
@@ -542,6 +551,7 @@ namespace Schulplaner
         private Button buttonErinnerungen;
         private Button buttonCsvExport;
         private Button buttonSicherung;
+        private Button buttonSicherungLaden;
         private Button buttonRückgängig;
         private DataGridView dataGridViewTermine;
         private DataGridViewTextBoxColumn spalteName;
