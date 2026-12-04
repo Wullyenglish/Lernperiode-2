@@ -278,6 +278,74 @@ namespace Schulplaner
             SchreibeTermineInDatei(pfad, SammleTermine());
         }
 
+        private void buttonSicherungLaden_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Title = "Sicherung auswählen";
+            dialog.Filter = "JSON-Dateien (*.json)|*.json";
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            if (!File.Exists(dialog.FileName))
+            {
+                MessageBox.Show(this, "Die Sicherungsdatei wurde nicht gefunden.", "Fehler beim Laden");
+                return;
+            }
+
+            List<string[]> termine;
+            try
+            {
+                termine = LiesTermineAusDatei(dialog.FileName);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show(this, $"Die Sicherung konnte nicht geladen werden.\n{ex.Message}", "Fehler beim Laden");
+                return;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(this, $"Die Sicherung konnte nicht geladen werden.\n{ex.Message}", "Fehler beim Laden");
+                return;
+            }
+            catch (JsonException ex)
+            {
+                MessageBox.Show(this, $"Die Sicherung konnte nicht geladen werden.\n{ex.Message}", "Fehler beim Laden");
+                return;
+            }
+
+            DialogResult antwort = MessageBox.Show(
+                this,
+                $"Die aktuellen Termine werden durch {termine.Count} Termine aus der Sicherung ersetzt. Fortfahren?",
+                "Sicherung laden",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (antwort != DialogResult.Yes)
+            {
+                return;
+            }
+
+            StelleSicherungWiederHer(termine);
+            MessageBox.Show(this, "Die Termine wurden aus der Sicherung geladen.", "Sicherung laden");
+        }
+
+        private void StelleSicherungWiederHer(List<string[]> termine)
+        {
+            FülleTabelle(termine);
+            letzterGelöschterTermin = null;
+            buttonRückgängig.Enabled = false;
+            comboBoxFilter.SelectedIndex = 0;
+            comboBoxStatus.SelectedIndex = 0;
+            comboBoxPrioritätsFilter.SelectedIndex = 0;
+            LeereEingaben();
+            AktualisiereAnsicht();
+            ladenFehlgeschlagen = false;
+        }
+
         private void Form1_Shown(object? sender, EventArgs e)
         {
             ZeigeErinnerungen(false);
@@ -492,26 +560,7 @@ namespace Schulplaner
         {
             try
             {
-                foreach (string[] termin in LiesTermineAusDatei(dateiPfad))
-                {
-                    VersucheDatum(termin[2], out DateTime datum);
-                    string priorität = "Mittel";
-                    if (termin.Length == 7)
-                    {
-                        priorität = termin[6];
-                    }
-
-                    dataGridViewTermine.Rows.Add(
-                        termin[0],
-                        termin[1],
-                        datum.Date,
-                        termin.Length >= 4 ? termin[3] : "Anderer Termin",
-                        termin.Length >= 5 && termin[4] == StatusErledigt ? StatusErledigt : StatusOffen,
-                        termin.Length >= 6 ? termin[5] : "",
-                        priorität);
-                }
-
-                dataGridViewTermine.ClearSelection();
+                FülleTabelle(LiesTermineAusDatei(dateiPfad));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
             {
@@ -520,6 +569,51 @@ namespace Schulplaner
                     $"Die gespeicherten Termine konnten nicht geladen werden. Die Datei bleibt unverändert; neue Termine aus dieser Sitzung werden nicht gespeichert.\n{ex.Message}",
                     "Fehler beim Laden");
             }
+        }
+
+        private void FülleTabelle(List<string[]> termine)
+        {
+            dataGridViewTermine.Rows.Clear();
+
+            foreach (string[] termin in termine)
+            {
+                VersucheDatum(termin[2], out DateTime datum);
+
+                string art = "Anderer Termin";
+                if (termin.Length >= 4)
+                {
+                    art = termin[3];
+                }
+
+                string status = StatusOffen;
+                if (termin.Length >= 5 && termin[4] == StatusErledigt)
+                {
+                    status = StatusErledigt;
+                }
+
+                string notiz = "";
+                if (termin.Length >= 6)
+                {
+                    notiz = termin[5];
+                }
+
+                string priorität = "Mittel";
+                if (termin.Length == 7)
+                {
+                    priorität = termin[6];
+                }
+
+                dataGridViewTermine.Rows.Add(
+                    termin[0],
+                    termin[1],
+                    datum.Date,
+                    art,
+                    status,
+                    notiz,
+                    priorität);
+            }
+
+            dataGridViewTermine.ClearSelection();
         }
 
         private static List<string[]> LiesTermineAusDatei(string pfad)
@@ -691,7 +785,7 @@ namespace Schulplaner
                 beschriftung.ForeColor = dunkelblau;
             }
 
-            foreach (Button knopf in new[] { buttonHinzufügen, buttonLöschen, buttonBearbeiten, buttonStatus, buttonErinnerungen, buttonCsvExport, buttonRückgängig, buttonSicherung })
+            foreach (Button knopf in new[] { buttonHinzufügen, buttonLöschen, buttonBearbeiten, buttonStatus, buttonErinnerungen, buttonCsvExport, buttonRückgängig, buttonSicherung, buttonSicherungLaden })
             {
                 knopf.FlatStyle = FlatStyle.Flat;
                 knopf.FlatAppearance.BorderSize = 0;
@@ -708,6 +802,7 @@ namespace Schulplaner
             buttonErinnerungen.BackColor = Color.FromArgb(166, 108, 49);
             buttonCsvExport.BackColor = dunkelblau;
             buttonSicherung.BackColor = dunkelblau;
+            buttonSicherungLaden.BackColor = Color.FromArgb(54, 108, 165);
             buttonRückgängig.BackColor = Color.FromArgb(92, 100, 115);
 
             dataGridViewTermine.BackgroundColor = Color.White;
