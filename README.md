@@ -99,3 +99,14 @@ Ich habe einen Button eingebaut, mit dem man alle Termine als Sicherungskopie sp
 ## 04.12.26
 - [x] Offene Termine der nächsten sieben Tage nach Datum sortiert anzeigen.
 - [x] Beim Ändern vor doppelten Terminen warnen und den ausgewählten Termin bei der Prüfung überspringen.
+
+Heute habe ich die Wochenübersicht und die Duplikatwarnung beim Ändern geprüft. Beide Funktionen waren bereits eingebaut und haben die Tests bestanden.
+
+## Hausaufgaben vom 04.12.26
+
+- [ ] Sicherung laden: Eine gespeicherte JSON-Datei auswählen, die Termine daraus anzeigen und prüfen, ob Notizen und Prioritäten erhalten bleiben.
+
+## 11.12.26
+- [ ] Advent of Code: Tag 3, Teil 2 bis Tag 6, Teil 1 lösen und die Ergebnisse testen.
+- [ ] Advent of Code: Tag 6, Teil 2 bis Tag 9, Teil 1 lösen und die Ergebnisse testen.
+- [ ] Advent of Code: Tag 9, Teil 2 bis Tag 12, Teil 2 lösen und die Ergebnisse testen.
