@@ -97,5 +97,5 @@ Ich habe im Schulplaner eine Wochenübersicht eingebaut. Sie zeigt die offenen T
 Ich habe einen Button eingebaut, mit dem man alle Termine als Sicherungskopie speichern kann. Beim Test waren die Notizen und Prioritäten mit dabei. Ausserdem habe ich geprüft, dass der Reiter «Woche» die offenen Termine der nächsten sieben Tage nach Datum sortiert anzeigt.
 
 ## 04.12.26
-- [ ] Offene Termine der nächsten sieben Tage nach Datum sortiert anzeigen.
-- [ ] Beim Ändern vor doppelten Terminen warnen und den ausgewählten Termin bei der Prüfung überspringen.
+- [x] Offene Termine der nächsten sieben Tage nach Datum sortiert anzeigen.
+- [x] Beim Ändern vor doppelten Terminen warnen und den ausgewählten Termin bei der Prüfung überspringen.
