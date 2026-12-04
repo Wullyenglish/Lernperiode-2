@@ -107,6 +107,6 @@ Heute habe ich die Wochenübersicht und die Duplikatwarnung beim Ändern geprüf
 - [ ] Sicherung laden: Eine gespeicherte JSON-Datei auswählen, die Termine daraus anzeigen und prüfen, ob Notizen und Prioritäten erhalten bleiben.
 
 ## 11.12.26
-- [ ] Advent of Code: Tag 3, Teil 2 bis Tag 6, Teil 1 lösen und die Ergebnisse testen.
-- [ ] Advent of Code: Tag 6, Teil 2 bis Tag 9, Teil 1 lösen und die Ergebnisse testen.
-- [ ] Advent of Code: Tag 9, Teil 2 bis Tag 12, Teil 2 lösen und die Ergebnisse testen.
+- [ ] Advent of Code: Tag 3, Teil 2 bis Tag 5, Teil 1 lösen.
+- [ ] Advent of Code: Tag 5, Teil 2 bis Tag 7, Teil 1 lösen.
+- [ ] Advent of Code: Tag 7, Teil 2 bis Tag 9, Teil 2 lösen.
