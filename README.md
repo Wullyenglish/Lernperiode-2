@@ -109,6 +109,7 @@ Heute habe ich die Wochenübersicht und die Duplikatwarnung beim Ändern geprüf
 Ich habe den Button „Sicherung laden“ eingebaut. Du kannst eine JSON-Datei auswählen; vor dem Ersetzen der aktuellen Termine erscheint eine Bestätigung. Notizen und Prioritäten werden übernommen, und beim Schliessen wird der wiederhergestellte Stand gespeichert.
 
 ## 11.12.26
-- [ ] Advent of Code: Tag 3.
-- [ ] Advent of Code: Tag 4.
-- [ ] Advent of Code: Tag 5.
+- [ ] Eine Suche einbauen, mit der man Termine nach Name oder Fach findet.
+- [ ] Beim Anklicken eines Termins im Reiter «Woche» den passenden Eintrag in der Tabelle auswählen, damit man ihn direkt bearbeiten kann.
+
+## Hausaufgaben vom 11.12.26 und die aufgaben für den 18.12.26
