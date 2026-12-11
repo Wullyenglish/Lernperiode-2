@@ -109,7 +109,17 @@ Heute habe ich die Wochenübersicht und die Duplikatwarnung beim Ändern geprüf
 Ich habe den Button „Sicherung laden“ eingebaut. Du kannst eine JSON-Datei auswählen; vor dem Ersetzen der aktuellen Termine erscheint eine Bestätigung. Notizen und Prioritäten werden übernommen, und beim Schliessen wird der wiederhergestellte Stand gespeichert.
 
 ## 11.12.26
-- [ ] Eine Suche einbauen, mit der man Termine nach Name oder Fach findet.
-- [ ] Beim Anklicken eines Termins im Reiter «Woche» den passenden Eintrag in der Tabelle auswählen, damit man ihn direkt bearbeiten kann.
+- [x] Eine Suche einbauen, mit der man Termine nach Name oder Fach findet.
+- [x] Beim Anklicken eines Termins im Reiter «Woche» den passenden Eintrag in der Tabelle auswählen, damit man ihn direkt bearbeiten kann.
+
+Ich habe eine Suche eingebaut, mit der du Termine nach Name oder Fach finden kannst. Beim Tippen zeigt die Tabelle automatisch die passenden Einträge an.
+
+Beim Anklicken eines Termins in "Woche" wird der passende Eintrag in der Termintabelle ausgewählt und sichtbar gemacht. Über "Bearbeiten" oder einen Doppelklick kannst du ihn direkt bearb
 
 ## Hausaufgaben vom 11.12.26 und die aufgaben für den 18.12.26
+- [ ] Einen Button "Duplizieren" einbauen, der den ausgewählten Termin mit Fach, Notizen und Priorität kopiert und vor dem Speichern ein neues Datum auswählen lässt.
+- [ ] Wiederkehrende Termine hinzufügen: Beim Erstellen auswählen können, ob ein Termin einmalig oder während einer angegebenen Anzahl Wochen wiederholt wird.
+- [ ] Tastenkürzel ergänzen: Mit Ctrl+F die Suche auswählen, mit Ctrl+N einen neuen Termin vorbereiten und mit Enter einen ausgewählten Termin zum Bearbeiten übernehmen.
+- [ ] Einen Button "Filter zurücksetzen" einbauen, der Suche, Terminart, Status und Priorität zurücksetzt, und die Anordnung der Such- und Filterfelder fertig gestalten.
+- [ ] In der README den Abschnitt "Fertiges Projekt" mit einer Beschreibung und Screenshots ergänzen und eine Reflexion mit 100–200 Wörtern über meine Arbeitsweise schreiben.
+- [ ] Das Projekt abschliessen: Den Code aufräumen, verständliche Kommentare ergänzen und Code, README sowie Screenshots auf GitHub hochladen und für die Abgabe kontrollieren.
