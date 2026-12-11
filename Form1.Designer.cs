@@ -20,6 +20,15 @@ namespace Schulplaner
             components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             labelTitel = new Label();
+            labelSuche = new Label();
+            textBoxSuche = new TextBox();
+            buttonFilterZurücksetzen = new Button();
+            buttonDuplizieren = new Button();
+            labelWiederholung = new Label();
+            comboBoxWiederholung = new ComboBox();
+            labelWochen = new Label();
+            numericUpDownWochen = new NumericUpDown();
+            labelHinweis = new Label();
             labelName = new Label();
             labelFach = new Label();
             labelDatum = new Label();
@@ -119,7 +128,6 @@ namespace Schulplaner
             // labelFilter
             // 
             labelFilter.AutoSize = true;
-            labelFilter.Location = new Point(30, 303);
             labelFilter.Name = "labelFilter";
             labelFilter.Size = new Size(85, 25);
             labelFilter.TabIndex = 9;
@@ -181,9 +189,7 @@ namespace Schulplaner
             comboBoxFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxFilter.FormattingEnabled = true;
             comboBoxFilter.Items.AddRange(new object[] { "Alle", "Prüfung", "Hausaufgabe", "Anderer Termin" });
-            comboBoxFilter.Location = new Point(135, 298);
             comboBoxFilter.Name = "comboBoxFilter";
-            comboBoxFilter.Size = new Size(150, 33);
             comboBoxFilter.TabIndex = 10;
             // 
             // buttonHinzufügen
@@ -197,7 +203,6 @@ namespace Schulplaner
             // 
             // buttonBearbeiten
             // 
-            buttonBearbeiten.Location = new Point(270, 350);
             buttonBearbeiten.Name = "buttonBearbeiten";
             buttonBearbeiten.Size = new Size(120, 38);
             buttonBearbeiten.TabIndex = 12;
@@ -215,7 +220,6 @@ namespace Schulplaner
             // 
             // buttonStatus
             // 
-            buttonStatus.Location = new Point(530, 350);
             buttonStatus.Name = "buttonStatus";
             buttonStatus.Size = new Size(120, 38);
             buttonStatus.TabIndex = 14;
@@ -224,13 +228,11 @@ namespace Schulplaner
             // 
             // buttonErinnerungen
             // 
-            buttonErinnerungen.Location = new Point(660, 350);
             buttonErinnerungen.Name = "buttonErinnerungen";
             buttonErinnerungen.Size = new Size(130, 38);
             buttonErinnerungen.TabIndex = 15;
             buttonErinnerungen.Text = "Erinnerungen";
             buttonErinnerungen.Click += buttonErinnerungen_Click;
-            buttonCsvExport.Location = new Point(30, 350);
             buttonCsvExport.Name = "buttonCsvExport";
             buttonCsvExport.Size = new Size(100, 38);
             buttonCsvExport.TabIndex = 28;
@@ -268,14 +270,12 @@ namespace Schulplaner
             dataGridViewTermine.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewTermine.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewTermine.Columns.AddRange(new DataGridViewColumn[] { spalteName, spalteFach, spalteDatum, spalteArt, spalteStatus, spalteNotiz, spaltePriorität });
-            dataGridViewTermine.Location = new Point(30, 445);
             dataGridViewTermine.MultiSelect = false;
             dataGridViewTermine.Name = "dataGridViewTermine";
             dataGridViewTermine.ReadOnly = true;
             dataGridViewTermine.RowHeadersVisible = false;
             dataGridViewTermine.RowHeadersWidth = 62;
             dataGridViewTermine.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewTermine.Size = new Size(760, 200);
             dataGridViewTermine.TabIndex = 16;
             // 
             // spalteName
@@ -353,7 +353,6 @@ namespace Schulplaner
             tabTerminlisten.Location = new Point(820, 365);
             tabTerminlisten.Name = "tabTerminlisten";
             tabTerminlisten.SelectedIndex = 0;
-            tabTerminlisten.Size = new Size(270, 280);
             tabTerminlisten.TabIndex = 20;
             // 
             // tabWoche
@@ -410,15 +409,12 @@ namespace Schulplaner
             comboBoxStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxStatus.FormattingEnabled = true;
             comboBoxStatus.Items.AddRange(new object[] { "Alle", "Offen", "Erledigt" });
-            comboBoxStatus.Location = new Point(355, 298);
             comboBoxStatus.Name = "comboBoxStatus";
-            comboBoxStatus.Size = new Size(125, 33);
             comboBoxStatus.TabIndex = 21;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(295, 301);
             label1.Name = "label1";
             label1.Size = new Size(60, 25);
             label1.TabIndex = 22;
@@ -464,13 +460,11 @@ namespace Schulplaner
             comboBoxPrioritätsFilter.Size = new Size(225, 33);
             comboBoxPrioritätsFilter.TabIndex = 32;
             labelOffen.AutoSize = true;
-            labelOffen.Location = new Point(30, 410);
             labelOffen.Name = "labelOffen";
             labelOffen.Size = new Size(79, 25);
             labelOffen.TabIndex = 25;
             labelOffen.Text = "Offen: 0";
             labelErledigt.AutoSize = true;
-            labelErledigt.Location = new Point(200, 410);
             labelErledigt.Name = "labelErledigt";
             labelErledigt.Size = new Size(96, 25);
             labelErledigt.TabIndex = 26;
@@ -484,9 +478,80 @@ namespace Schulplaner
             // 
             // Form1
             // 
+            labelSuche.Text = "Suche";
+            labelSuche.Location = new Point(30, 60);
+            labelSuche.AutoSize = true;
+            textBoxSuche.Name = "textBoxSuche";
+            textBoxSuche.Location = new Point(140, 60);
+            textBoxSuche.Size = new Size(290, 31);
+            textBoxSuche.PlaceholderText = "Name oder Fach";
+            textBoxSuche.TabIndex = 1;
+            buttonFilterZurücksetzen.Name = "buttonFilterZurücksetzen";
+            buttonFilterZurücksetzen.Text = "Filter zurücksetzen";
+            buttonFilterZurücksetzen.Location = new Point(620, 340);
+            buttonFilterZurücksetzen.Size = new Size(170, 38);
+            buttonFilterZurücksetzen.Click += buttonFilterZurücksetzen_Click;
+            buttonDuplizieren.Name = "buttonDuplizieren";
+            buttonDuplizieren.Text = "Duplizieren";
+            buttonDuplizieren.Location = new Point(140, 445);
+            buttonDuplizieren.Size = new Size(180, 38);
+            buttonDuplizieren.Click += buttonDuplizieren_Click;
+            labelWiederholung.Text = "Wiederholung";
+            labelWiederholung.AutoSize = true;
+            labelWiederholung.Location = new Point(30, 295);
+            comboBoxWiederholung.Name = "comboBoxWiederholung";
+            comboBoxWiederholung.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxWiederholung.Items.AddRange(new object[] { "Einmalig", "Wöchentlich" });
+            comboBoxWiederholung.Location = new Point(175, 290);
+            comboBoxWiederholung.Size = new Size(170, 33);
+            labelWochen.Text = "Wochen inkl. Start";
+            labelWochen.AutoSize = true;
+            labelWochen.Location = new Point(365, 295);
+            numericUpDownWochen.Name = "numericUpDownWochen";
+            numericUpDownWochen.Location = new Point(545, 290);
+            numericUpDownWochen.Minimum = 1;
+            numericUpDownWochen.Maximum = 52;
+            numericUpDownWochen.Value = 1;
+            numericUpDownWochen.Enabled = false;
+            numericUpDownWochen.Size = new Size(80, 31);
+            labelHinweis.Name = "labelHinweis";
+            labelHinweis.Location = new Point(30, 775);
+            labelHinweis.Size = new Size(760, 25);
+            labelHinweis.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            labelFilter.Location = new Point(30, 345);
+            comboBoxFilter.Location = new Point(135, 340);
+            comboBoxFilter.Size = new Size(100, 33);
+            label1.Location = new Point(245, 345);
+            comboBoxStatus.Location = new Point(310, 340);
+            comboBoxStatus.Size = new Size(100, 33);
+            labelPrioritätsFilter.Location = new Point(420, 345);
+            comboBoxPrioritätsFilter.Location = new Point(500, 340);
+            comboBoxPrioritätsFilter.Size = new Size(100, 33);
+            buttonHinzufügen.Location = new Point(140, 400);
+            buttonBearbeiten.Location = new Point(270, 400);
+            buttonLöschen.Location = new Point(400, 400);
+            buttonStatus.Location = new Point(530, 400);
+            buttonErinnerungen.Location = new Point(660, 400);
+            buttonCsvExport.Location = new Point(30, 400);
+            buttonRückgängig.Location = new Point(335, 445);
+            labelOffen.Location = new Point(30, 495);
+            labelErledigt.Location = new Point(200, 495);
+            labelÜberfällig.Location = new Point(390, 495);
+            dataGridViewTermine.Location = new Point(30, 530);
+            dataGridViewTermine.Size = new Size(760, 230);
+            tabTerminlisten.Size = new Size(270, 395);
             AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1120, 690);
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(1120, 810);
+            Controls.Add(labelSuche);
+            Controls.Add(textBoxSuche);
+            Controls.Add(buttonFilterZurücksetzen);
+            Controls.Add(buttonDuplizieren);
+            Controls.Add(labelWiederholung);
+            Controls.Add(comboBoxWiederholung);
+            Controls.Add(labelWochen);
+            Controls.Add(numericUpDownWochen);
+            Controls.Add(labelHinweis);
             Controls.Add(buttonSicherungLaden);
             Controls.Add(comboBoxPrioritätsFilter);
             Controls.Add(labelPrioritätsFilter);
@@ -530,6 +595,15 @@ namespace Schulplaner
         }
 
         #endregion
+        private Label labelSuche;
+        private TextBox textBoxSuche;
+        private Button buttonFilterZurücksetzen;
+        private Button buttonDuplizieren;
+        private Label labelWiederholung;
+        private ComboBox comboBoxWiederholung;
+        private Label labelWochen;
+        private NumericUpDown numericUpDownWochen;
+        private Label labelHinweis;
 
         private Label labelTitel;
         private Label labelName;
