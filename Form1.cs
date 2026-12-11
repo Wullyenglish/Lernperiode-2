@@ -13,6 +13,8 @@ namespace Schulplaner
         private bool ladenFehlgeschlagen;
         private DataGridViewRow? letzterGelöschterTermin;
         private DateTime datumWochenuebersicht;
+        private readonly List<DataGridViewRow> wochenZeilen = new List<DataGridViewRow>();
+        private bool filterWerdenZurückgesetzt;
 
         public Form1() : this(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -25,6 +27,7 @@ namespace Schulplaner
         {
             this.dateiPfad = dateiPfad;
             InitializeComponent();
+            comboBoxArt.SelectedIndex = 2;
             comboBoxFilter.SelectedIndex = 0;
             comboBoxStatus.SelectedIndex = 0;
             comboBoxPrioritätsFilter.SelectedIndex = 0;
@@ -38,6 +41,12 @@ namespace Schulplaner
             comboBoxPrioritätsFilter.SelectedIndexChanged += comboBoxFilter_SelectedIndexChanged;
             monthCalendarTermine.DateSelected += monthCalendarTermine_DateSelected;
             timerWochenuebersicht.Tick += timerWochenuebersicht_Tick;
+            textBoxSuche.TextChanged += textBoxSuche_TextChanged;
+            listBoxWochentermine.SelectedIndexChanged += listBoxWochentermine_SelectedIndexChanged;
+            dataGridViewTermine.CellDoubleClick += dataGridViewTermine_CellDoubleClick;
+            comboBoxWiederholung.SelectedIndexChanged += comboBoxWiederholung_SelectedIndexChanged;
+            comboBoxWiederholung.SelectedIndex = 0;
+            KeyPreview = true;
             FormClosing += Form1_FormClosing;
             Shown += Form1_Shown;
         }
@@ -49,20 +58,37 @@ namespace Schulplaner
                 return;
             }
 
-            if (TerminBereitsVorhanden())
+            // Einmalig ergibt genau einen Termin.
+            int wochen = 1;
+            if (comboBoxWiederholung.SelectedIndex == 1)
             {
-                ZeigeDuplikatWarnung();
-                return;
+                wochen = (int)numericUpDownWochen.Value;
             }
-
-            dataGridViewTermine.Rows.Add(
-                textBoxName.Text.Trim(),
-                textBoxFach.Text.Trim(),
-                dateTimePickerDatum.Value.Date,
-                comboBoxArt.SelectedItem?.ToString() ?? "Anderer Termin",
-                StatusOffen,
-                textBoxNotiz.Text.Trim(),
-                comboBoxPriorität.Text);
+            // Erst die ganze Serie prüfen, dann alle Termine hinzufügen.
+            DateTime start = dateTimePickerDatum.Value.Date;
+            List<DateTime> daten = new List<DateTime>();
+            for (int woche = 0; woche < wochen; woche++)
+            {
+                int tage = woche * 7;
+                if ((dateTimePickerDatum.MaxDate.Date - start).TotalDays < tage)
+                {
+                    MessageBox.Show(this, "Die Wiederholung reicht über das erlaubte Datum hinaus.");
+                    return;
+                }
+                DateTime datum = start.AddDays(tage);
+                if (TerminAmDatumVorhanden(datum, null))
+                {
+                    ZeigeDuplikatWarnung();
+                    return;
+                }
+                daten.Add(datum);
+            }
+            foreach (DateTime datum in daten)
+            {
+                dataGridViewTermine.Rows.Add(
+                    textBoxName.Text.Trim(), textBoxFach.Text.Trim(), datum,
+                    comboBoxArt.Text, StatusOffen, textBoxNotiz.Text.Trim(), comboBoxPriorität.Text);
+            }
 
             AktualisiereAnsicht();
             LeereEingaben();
@@ -151,6 +177,110 @@ namespace Schulplaner
             LeereEingaben();
         }
 
+        // Eine Kopie wird erst mit Hinzufügen gespeichert.
+        private void buttonDuplizieren_Click(object? sender, EventArgs e)
+        {
+            if (dataGridViewTermine.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(this, "Wähle zuerst einen Termin zum Kopieren aus.");
+                return;
+            }
+
+            dataGridViewTermine_SelectionChanged(null, EventArgs.Empty);
+            dataGridViewTermine.ClearSelection();
+            dataGridViewTermine.CurrentCell = null;
+            comboBoxWiederholung.SelectedIndex = 0;
+            numericUpDownWochen.Value = 1;
+            labelHinweis.Text = "Kopie vorbereitet. Datum ändern und Hinzufügen drücken.";
+            dateTimePickerDatum.Focus();
+        }
+
+        private void comboBoxWiederholung_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            numericUpDownWochen.Enabled = comboBoxWiederholung.SelectedIndex == 1;
+        }
+
+        private void textBoxSuche_TextChanged(object? sender, EventArgs e)
+        {
+            if (!filterWerdenZurückgesetzt)
+            {
+                AktualisiereFilter();
+            }
+        }
+
+        private void buttonFilterZurücksetzen_Click(object? sender, EventArgs e)
+        {
+            SetzeFilterZurück();
+        }
+
+        // Alle Filter gemeinsam zurücksetzen.
+        private void SetzeFilterZurück()
+        {
+            filterWerdenZurückgesetzt = true;
+            textBoxSuche.Clear();
+            comboBoxFilter.SelectedIndex = 0;
+            comboBoxStatus.SelectedIndex = 0;
+            comboBoxPrioritätsFilter.SelectedIndex = 0;
+            filterWerdenZurückgesetzt = false;
+            AktualisiereFilter();
+        }
+
+        private void listBoxWochentermine_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            int index = listBoxWochentermine.SelectedIndex;
+            if (index < 0 || index >= wochenZeilen.Count)
+            {
+                return;
+            }
+
+            // Die Zeile merken, auch wenn Filter sie gerade ausblenden.
+            DataGridViewRow zeile = wochenZeilen[index];
+            SetzeFilterZurück();
+            dataGridViewTermine.CurrentCell = zeile.Cells["spalteName"];
+            zeile.Selected = true;
+            dataGridViewTermine.FirstDisplayedScrollingRowIndex = zeile.Index;
+            dataGridViewTermine_SelectionChanged(null, EventArgs.Empty);
+            labelHinweis.Text = "Termin ausgewählt. Eingaben ändern und Ändern drücken.";
+            textBoxName.Focus();
+        }
+
+        private void dataGridViewTermine_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                dataGridViewTermine_SelectionChanged(null, EventArgs.Empty);
+                textBoxName.Focus();
+            }
+        }
+
+        // Enter bleibt im mehrzeiligen Notizfeld ein Zeilenumbruch.
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.F))
+            {
+                textBoxSuche.Focus();
+                textBoxSuche.SelectAll();
+                return true;
+            }
+            if (keyData == (Keys.Control | Keys.N))
+            {
+                dataGridViewTermine.ClearSelection();
+                dataGridViewTermine.CurrentCell = null;
+                LeereEingaben();
+                return true;
+            }
+            if (keyData == Keys.Enter && dataGridViewTermine.ContainsFocus)
+            {
+                dataGridViewTermine_SelectionChanged(null, EventArgs.Empty);
+                if (dataGridViewTermine.SelectedRows.Count > 0)
+                {
+                    textBoxName.Focus();
+                }
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private void buttonStatus_Click(object sender, EventArgs e)
         {
             if (dataGridViewTermine.SelectedRows.Count == 0)
@@ -161,7 +291,14 @@ namespace Schulplaner
 
             DataGridViewRow zeile = dataGridViewTermine.SelectedRows[0];
             string status = zeile.Cells["spalteStatus"].Value?.ToString() ?? StatusOffen;
-            zeile.Cells["spalteStatus"].Value = status == StatusErledigt ? StatusOffen : StatusErledigt;
+            if (status == StatusErledigt)
+            {
+                zeile.Cells["spalteStatus"].Value = StatusOffen;
+            }
+            else
+            {
+                zeile.Cells["spalteStatus"].Value = StatusErledigt;
+            }
             AktualisiereZeilenfarben();
             AktualisiereFilter();
             AktualisiereTagesliste();
@@ -200,7 +337,10 @@ namespace Schulplaner
 
         private void comboBoxFilter_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            AktualisiereFilter();
+            if (!filterWerdenZurückgesetzt)
+            {
+                AktualisiereFilter();
+            }
         }
 
         private void monthCalendarTermine_DateSelected(object? sender, DateRangeEventArgs e)
@@ -341,6 +481,7 @@ namespace Schulplaner
             comboBoxFilter.SelectedIndex = 0;
             comboBoxStatus.SelectedIndex = 0;
             comboBoxPrioritätsFilter.SelectedIndex = 0;
+            textBoxSuche.Clear();
             LeereEingaben();
             AktualisiereAnsicht();
             ladenFehlgeschlagen = false;
@@ -372,9 +513,13 @@ namespace Schulplaner
 
         private bool TerminBereitsVorhanden(DataGridViewRow? ausgewählteZeile = null)
         {
+            return TerminAmDatumVorhanden(dateTimePickerDatum.Value.Date, ausgewählteZeile);
+        }
+
+        private bool TerminAmDatumVorhanden(DateTime datum, DataGridViewRow? ausgewählteZeile)
+        {
             string name = textBoxName.Text.Trim();
             string fach = textBoxFach.Text.Trim();
-            DateTime datum = dateTimePickerDatum.Value.Date;
 
             foreach (DataGridViewRow zeile in dataGridViewTermine.Rows)
             {
@@ -407,11 +552,14 @@ namespace Schulplaner
 
         private void LeereEingaben()
         {
+            labelHinweis.Text = "";
             textBoxName.Clear();
             textBoxFach.Clear();
             dateTimePickerDatum.Value = DateTime.Today;
             comboBoxArt.SelectedItem = "Anderer Termin";
             comboBoxPriorität.SelectedItem = "Mittel";
+            comboBoxWiederholung.SelectedIndex = 0;
+            numericUpDownWochen.Value = 1;
             textBoxName.Focus();
             textBoxNotiz.Clear();
         }
@@ -466,9 +614,11 @@ namespace Schulplaner
 
         private void AktualisiereFilter()
         {
+            // Suche und alle drei Filter müssen passen.
             string artFilter = comboBoxFilter.Text;
             string statusFilter = comboBoxStatus.Text;
             string prioritätsFilter = comboBoxPrioritätsFilter.Text;
+            string suche = textBoxSuche.Text.Trim();
             dataGridViewTermine.CurrentCell = null;
             dataGridViewTermine.ClearSelection();
 
@@ -480,7 +630,15 @@ namespace Schulplaner
                 bool artPasst = artFilter == "Alle" || art == artFilter;
                 bool statusPasst = statusFilter == "Alle" || status == statusFilter;
                 bool prioritätPasst = prioritätsFilter == "Alle" || priorität == prioritätsFilter;
-                zeile.Visible = artPasst && statusPasst && prioritätPasst;
+                string name = zeile.Cells["spalteName"].Value?.ToString() ?? "";
+                string fach = zeile.Cells["spalteFach"].Value?.ToString() ?? "";
+                bool suchePasst = true;
+                if (suche.Length > 0)
+                {
+                    suchePasst = name.Contains(suche, StringComparison.CurrentCultureIgnoreCase)
+                        || fach.Contains(suche, StringComparison.CurrentCultureIgnoreCase);
+                }
+                zeile.Visible = artPasst && statusPasst && prioritätPasst && suchePasst;
             }
         }
 
@@ -694,6 +852,7 @@ namespace Schulplaner
             datumWochenuebersicht = heute;
             DateTime letzterTag = heute.AddDays(6);
             labelWochenzeitraum.Text = $"{heute:dd.MM.yyyy} bis {letzterTag:dd.MM.yyyy}";
+            wochenZeilen.Clear();
             listBoxWochentermine.Items.Clear();
 
             // Die Termine in der Tabelle sind bereits nach Datum sortiert.
@@ -710,6 +869,7 @@ namespace Schulplaner
                 {
                     string name = zeile.Cells["spalteName"].Value?.ToString() ?? "";
                     string fach = zeile.Cells["spalteFach"].Value?.ToString() ?? "";
+                    wochenZeilen.Add(zeile);
                     listBoxWochentermine.Items.Add($"{datum:dd.MM.}  {name} ({fach})");
                 }
             }
@@ -785,7 +945,7 @@ namespace Schulplaner
                 beschriftung.ForeColor = dunkelblau;
             }
 
-            foreach (Button knopf in new[] { buttonHinzufügen, buttonLöschen, buttonBearbeiten, buttonStatus, buttonErinnerungen, buttonCsvExport, buttonRückgängig, buttonSicherung, buttonSicherungLaden })
+            foreach (Button knopf in new[] { buttonHinzufügen, buttonLöschen, buttonBearbeiten, buttonStatus, buttonErinnerungen, buttonCsvExport, buttonRückgängig, buttonSicherung, buttonSicherungLaden, buttonDuplizieren, buttonFilterZurücksetzen })
             {
                 knopf.FlatStyle = FlatStyle.Flat;
                 knopf.FlatAppearance.BorderSize = 0;
@@ -804,6 +964,9 @@ namespace Schulplaner
             buttonSicherung.BackColor = dunkelblau;
             buttonSicherungLaden.BackColor = Color.FromArgb(54, 108, 165);
             buttonRückgängig.BackColor = Color.FromArgb(92, 100, 115);
+            buttonDuplizieren.BackColor = Color.FromArgb(54, 108, 165);
+            buttonFilterZurücksetzen.BackColor = dunkelblau;
+            labelHinweis.Font = new Font("Segoe UI", 9F);
 
             dataGridViewTermine.BackgroundColor = Color.White;
             dataGridViewTermine.BorderStyle = BorderStyle.None;
