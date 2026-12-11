@@ -1,5 +1,19 @@
 # Lern-Periode 2
 
+## fertiges Projekt
+
+Mein Programm ist ein Schulplaner. Man kann Prüfungen, Hausaufgaben und andere Termine hinzufügen, ändern und löschen. Zu jedem Termin lassen sich Notizen und eine Priorität speichern. Die Suche findet Termine nach Name oder Fach. Im Kalender und im Reiter «Woche» sieht man anstehende Termine.
+
+Man kann Termine kopieren und für bis zu 52 Wochen wiederholen. Die erste Woche zählt dabei mit. Beim Kopieren werden die Eingaben vorbereitet. Erst mit «Hinzufügen» wird der neue Termin gespeichert. Wiederholte Termine werden einzeln angelegt und einzeln bearbeitet.
+
+<img width="1136" height="820" alt="Schulplaner" src="https://github.com/user-attachments/assets/68406d24-9dc8-4352-b5b8-179fc5aed350" />
+
+<img width="1136" height="820" alt="Suche" src="https://github.com/user-attachments/assets/e549c53d-9457-4479-996a-ce97c540b640" />
+
+Mit Ctrl+F kommt man zur Suche und mit Ctrl+N zu einem neuen Termin. Enter übernimmt die ausgewählte Tabellenzeile in die Eingabefelder. Im Notizfeld fügt Enter eine neue Zeile ein. «Filter zurücksetzen» leert die Suche und setzt die drei Filter auf «Alle».
+
+Die Termine werden beim Schliessen unter `%LOCALAPPDATA%\Schulplaner\termine.json` gespeichert. Eine Sicherung kann als JSON-Datei exportiert und wieder geladen werden. Für andere Programme gibt es einen CSV-Export. Erinnerungen erscheinen beim Start oder über den Button «Erinnerungen».
+
 ## Projekt
 
 Mein neues Projekt ist ein Schul- und Prüfungsplaner in C# mit Windows Forms. Man soll Prüfungen, Hausaufgaben und andere Termine eintragen und verwalten können. Später möchte ich noch weitere Funktionen wie einen Kalender und Erinnerungen hinzufügen.
@@ -114,12 +128,18 @@ Ich habe den Button „Sicherung laden“ eingebaut. Du kannst eine JSON-Datei a
 
 Ich habe eine Suche eingebaut, mit der du Termine nach Name oder Fach finden kannst. Beim Tippen zeigt die Tabelle automatisch die passenden Einträge an.
 
-Beim Anklicken eines Termins in "Woche" wird der passende Eintrag in der Termintabelle ausgewählt und sichtbar gemacht. Über "Bearbeiten" oder einen Doppelklick kannst du ihn direkt bearb
+Beim Anklicken eines Termins in "Woche" wird der passende Eintrag in der Termintabelle ausgewählt und sichtbar gemacht. Über "Bearbeiten" oder einen Doppelklick kannst du ihn direkt bearbeiten.
 
-## Hausaufgaben vom 11.12.26 und die aufgaben für den 18.12.26
-- [ ] Einen Button "Duplizieren" einbauen, der den ausgewählten Termin mit Fach, Notizen und Priorität kopiert und vor dem Speichern ein neues Datum auswählen lässt.
-- [ ] Wiederkehrende Termine hinzufügen: Beim Erstellen auswählen können, ob ein Termin einmalig oder während einer angegebenen Anzahl Wochen wiederholt wird.
-- [ ] Tastenkürzel ergänzen: Mit Ctrl+F die Suche auswählen, mit Ctrl+N einen neuen Termin vorbereiten und mit Enter einen ausgewählten Termin zum Bearbeiten übernehmen.
-- [ ] Einen Button "Filter zurücksetzen" einbauen, der Suche, Terminart, Status und Priorität zurücksetzt, und die Anordnung der Such- und Filterfelder fertig gestalten.
-- [ ] In der README den Abschnitt "Fertiges Projekt" mit einer Beschreibung und Screenshots ergänzen und eine Reflexion mit 100–200 Wörtern über meine Arbeitsweise schreiben.
+## Hausaufgaben vom 11.12.26 und die Aufgaben für den 18.12.26
+- [x] Einen Button "Duplizieren" einbauen, der den ausgewählten Termin mit Fach, Notizen und Priorität kopiert und vor dem Speichern ein neues Datum auswählen lässt.
+- [x] Wiederkehrende Termine hinzufügen: Beim Erstellen auswählen können, ob ein Termin einmalig oder während einer angegebenen Anzahl Wochen wiederholt wird.
+- [x] Tastenkürzel ergänzen: Mit Ctrl+F die Suche auswählen, mit Ctrl+N einen neuen Termin vorbereiten und mit Enter einen ausgewählten Termin zum Bearbeiten übernehmen.
+- [x] Einen Button "Filter zurücksetzen" einbauen, der Suche, Terminart, Status und Priorität zurücksetzt, und die Anordnung der Such- und Filterfelder fertig gestalten.
+- [x] In der README den Abschnitt "Fertiges Projekt" mit einer Beschreibung und Screenshots ergänzen und eine Reflexion mit 100–200 Wörtern über meine Arbeitsweise schreiben.
 - [ ] Das Projekt abschliessen: Den Code aufräumen, verständliche Kommentare ergänzen und Code, README sowie Screenshots auf GitHub hochladen und für die Abgabe kontrollieren.
+
+Ich habe einen Button zum Duplizieren und eine wöchentliche Wiederholung ergänzt. Ausserdem gibt es jetzt die Tastenkürzel Ctrl+F, Ctrl+N und Enter sowie einen Button zum Zurücksetzen der Suche und Filter. Die Felder sind neu angeordnet. Die Funktionen wurden mit getrennten Beispieldaten geprüft.
+
+## Reflexion
+
+In dieser Lern-Periode habe ich meinen Schulplaner Schritt für Schritt erweitert. Am Anfang konnte ich nur einen Namen, ein Fach und ein Datum eingeben. Danach kamen die Tabelle, das Speichern und weitere Funktionen dazu. Bei den Notizen gab es ein Problem, weil Änderungen beim Wechseln zwischen Terminen verloren gingen. Dadurch musste ich genauer darauf achten, wann Daten aus den Feldern übernommen werden. Auch die Warnung vor doppelten Terminen brauchte beim Bearbeiten eine eigene Prüfung, damit der ausgewählte Termin sich nicht selbst als Duplikat erkennt. Bei Fragen zur Umsetzung habe ich ChatGPT als Hilfe verwendet. Für mich ist dabei wichtig, den Code danach selbst durchzugehen und erklären zu können. Rückblickend würde ich die Zeit für das Anordnen der Oberfläche und die Dokumentation früher einplanen. Beim nächsten Projekt möchte ich kleinere Arbeitsschritte festlegen und nach jeder Änderung auch das Speichern und erneute Laden berücksichtigen.
